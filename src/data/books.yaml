@@ -1,8 +1,3 @@
-- title: Hunchback
-  author: Saō Ichikawa
-  form: fiction
-  status: reading
-
 - title: The Organization of Information
   author: Daniel N. Joudrey
   edition: Fifth Edition
@@ -14,6 +9,12 @@
   edition: Fifth
   form: nonfiction
   status: reading
+
+- title: Hunchback
+  author: Saō Ichikawa
+  form: fiction
+  finished: 2026-11
+  rating: 4
 
 - title: The Melancholy of Resistance
   author: László Krasznahorkai
