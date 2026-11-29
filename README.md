@@ -52,7 +52,7 @@ Pull before editing locally, since these commits happen on GitHub.
 
 - **Wrong pages or year:** set `pages` or `published` on the entry.
 - **Wrong book matched:** find the work on openlibrary.org, set `olid`, then run `./booklog enrich --only "Title"`.
-- **Wrong or missing cover:** replace or add `src/assets/covers/<slug>.jpg`, where the slug is the lowercased, hyphenated title (`the-wax-child.jpg`). Downloaded covers are never overwritten; delete one to fetch it again.
+- **Wrong or missing cover:** replace or add `src/assets/covers/<slug>.jpg`, where the slug is the lowercased, hyphenated title (`the-wax-child.jpg`). It must be a real JPEG, not another format renamed to `.jpg`; convert with `magick in.webp out.jpg`. Downloaded covers are never overwritten; delete one to fetch it again.
 
 Fetched data lives in `src/data/meta.json`; don't edit it by hand.
 
