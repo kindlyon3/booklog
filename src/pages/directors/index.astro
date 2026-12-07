@@ -1,0 +1,12 @@
+---
+import People from "../../components/People.astro";
+import Base from "../../layouts/Base.astro";
+import { getPeople } from "../../lib/log";
+import { getWatched } from "../../lib/watched";
+
+const directors = getPeople(await getWatched());
+---
+
+<Base title="Directors" description="Every director and series creator in the booklog.">
+  <People heading="Directors" base="directors" people={directors} />
+</Base>

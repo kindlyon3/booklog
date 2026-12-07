@@ -1,0 +1,20 @@
+---
+import Log from "../components/Log.astro";
+import { KINDS } from "../content.config";
+import Base from "../layouts/Base.astro";
+import { getWatched, summary } from "../lib/watched";
+
+const watched = await getWatched();
+---
+
+<Base title="Watched" description="A month-by-month log of films and TV seasons watched.">
+  <Log
+    heading="Films and TV watched"
+    entries={watched}
+    now="Now watching"
+    kind={{ name: "type", label: "Type", options: KINDS }}
+    noun="entries"
+    placeholder="Title or director"
+    summary={summary}
+  />
+</Base>

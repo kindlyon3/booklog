@@ -52,3 +52,7 @@ body:
     id: edition
     attributes:
       label: Edition
+  - type: input
+    id: note
+    attributes:
+      label: Note

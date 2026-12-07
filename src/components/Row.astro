@@ -1,40 +1,42 @@
 ---
-import type { Book } from "../lib/books";
+import type { Entry } from "../lib/log";
 import { fold } from "../lib/slugify";
 import Byline from "./Byline.astro";
 import Cover from "./Cover.astro";
 import Stars from "./Stars.astro";
 
 interface Props {
-  book: Book;
+  entry: Entry;
 }
 
-const { book } = Astro.props;
-const details = [book.published, book.pages && `${book.pages} pp`, book.form].filter(Boolean);
+const { entry } = Astro.props;
+const filters = Object.fromEntries(
+  Object.entries(entry.filter).map(([name, value]) => [`data-${name}`, value]),
+);
 ---
 
 <li
-  class="book"
-  data-year={book.finished?.slice(0, 4)}
-  data-form={book.form}
-  data-rating={book.rating ?? 0}
-  data-search={fold(`${book.title} ${book.authors.join(" ")}`)}
+  class="entry"
+  data-year={entry.finished?.slice(0, 4)}
+  data-rating={entry.rating ?? 0}
+  data-search={fold(`${entry.title} ${entry.people.join(" ")}`)}
+  {...filters}
 >
-  <Cover book={book} />
+  <Cover entry={entry} />
   <div class="text">
     <p class="title">
-      {book.title}
-      {book.edition && <span class="edition">({book.edition})</span>}
+      {entry.title}
+      {entry.aside && <span class="aside">{` ${entry.aside}`}</span>}
     </p>
-    <Byline book={book} />
-    <p class="meta">{details.join(" · ")}</p>
-    {book.note && <p class="note">{book.note}</p>}
+    <Byline entry={entry} />
+    <p class="meta">{entry.details.join(" · ")}</p>
+    {entry.note && <p class="note">{entry.note}</p>}
   </div>
-  {book.rating && <Stars rating={book.rating} id={book.id} />}
+  {entry.rating && <Stars rating={entry.rating} id={entry.id} />}
 </li>
 
 <style>
-  .book {
+  .entry {
     display: grid;
     grid-template-columns: var(--cover-width) minmax(0, 1fr) auto;
     gap: var(--space-2) var(--space-3);
@@ -42,11 +44,11 @@ const details = [book.published, book.pages && `${book.pages} pp`, book.form].fi
     padding-block: var(--space-3);
   }
 
-  .book + .book {
+  .entry + .entry {
     border-top: 1px dashed var(--rule);
   }
 
-  .book > :global(.cover) {
+  .entry > :global(.cover) {
     grid-row: span 2;
   }
 
@@ -57,7 +59,7 @@ const details = [book.published, book.pages && `${book.pages} pp`, book.form].fi
     overflow-wrap: anywhere;
   }
 
-  .edition {
+  .aside {
     font-weight: 400;
     font-style: italic;
     color: var(--muted);
@@ -74,11 +76,11 @@ const details = [book.published, book.pages && `${book.pages} pp`, book.form].fi
   }
 
   @media (max-width: 30rem) {
-    .book {
+    .entry {
       grid-template-columns: var(--cover-width) minmax(0, 1fr);
     }
 
-    .book > :global(.stars) {
+    .entry > :global(.stars) {
       grid-column: 2;
     }
   }

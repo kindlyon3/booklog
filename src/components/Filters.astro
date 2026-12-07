@@ -1,18 +1,19 @@
 ---
-import { FORMS } from "../content.config";
-
 interface Props {
   years: string[];
+  kind: { name: string; label: string; options: readonly string[] };
   ratings: number[];
+  noun: string;
+  placeholder: string;
 }
 
-const { years, ratings } = Astro.props;
+const { years, kind, ratings, noun, placeholder } = Astro.props;
 ---
 
-<form class="filters" role="search" hidden>
+<form class="filters" role="search" data-noun={noun} hidden>
   <label class="search">
     <span class="label">Search</span>
-    <input type="search" name="q" placeholder="Title or author" autocomplete="off" />
+    <input type="search" name="q" placeholder={placeholder} autocomplete="off" />
   </label>
   <label>
     <span class="label">Year</span>
@@ -24,11 +25,11 @@ const { years, ratings } = Astro.props;
     </select>
   </label>
   <label>
-    <span class="label">Form</span>
-    <select name="form">
+    <span class="label">{kind.label}</span>
+    <select name={kind.name}>
       <option value="">All</option>
-      {FORMS.map((form) => (
-        <option value={form}>{form}</option>
+      {kind.options.map((option) => (
+        <option value={option}>{option}</option>
       ))}
     </select>
   </label>
@@ -49,7 +50,8 @@ const { years, ratings } = Astro.props;
 
   function setup(form: HTMLFormElement) {
     const count = form.querySelector(".count");
-    const books = [...document.querySelectorAll<HTMLElement>(".book[data-form]")];
+    const selects = [...form.querySelectorAll("select")];
+    const entries = [...document.querySelectorAll<HTMLElement>(".entry[data-search]")];
     const groups = [...document.querySelectorAll<HTMLElement>("[data-group]")];
 
     function apply() {
@@ -58,25 +60,19 @@ const { years, ratings } = Astro.props;
         if (value !== "") params.set(key, String(value));
       }
       const q = fold(params.get("q") ?? "").trim();
-      const year = params.get("year");
-      const kind = params.get("form");
-      const rating = params.get("rating");
 
       let shown = 0;
-      for (const book of books) {
-        const { search = "", year: y, form: f, rating: r } = book.dataset;
+      for (const entry of entries) {
         const match =
-          search.includes(q) &&
-          (!year || y === year) &&
-          (!kind || f === kind) &&
-          (!rating || r === rating);
-        book.hidden = !match;
+          (entry.dataset.search ?? "").includes(q) &&
+          selects.every((select) => !select.value || entry.dataset[select.name] === select.value);
+        entry.hidden = !match;
         if (match) shown++;
       }
       for (const group of groups) {
-        group.hidden = !group.querySelector(".book[data-form]:not([hidden])");
+        group.hidden = !group.querySelector(".entry[data-search]:not([hidden])");
       }
-      if (count) count.textContent = `${shown} of ${books.length} books`;
+      if (count) count.textContent = `${shown} of ${entries.length} ${form.dataset.noun}`;
       history.replaceState(null, "", params.size ? `?${params}` : location.pathname);
     }
 

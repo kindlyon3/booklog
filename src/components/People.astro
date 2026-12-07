@@ -1,0 +1,46 @@
+---
+import { url, type PeopleBase, type Person } from "../lib/log";
+
+interface Props {
+  heading: string;
+  base: PeopleBase;
+  people: Person[];
+}
+
+const { heading, base, people } = Astro.props;
+---
+
+<h1>{heading}</h1>
+{people.length === 0 ? (
+  <p class="card meta">Nobody yet.</p>
+) : (
+  <ul class="card">
+    {people.map(({ name, slug, entries }) => (
+      <li>
+        <a href={url(`${base}/${slug}/`)}>{name}</a>
+        <span class="meta">{entries.length}</span>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  h1 {
+    font-size: 2rem;
+    margin-bottom: var(--space-3);
+  }
+
+  ul {
+    columns: 16rem;
+    column-gap: var(--space-5);
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: var(--space-1);
+    border-bottom: 1px dashed var(--rule);
+    break-inside: avoid;
+  }
+</style>

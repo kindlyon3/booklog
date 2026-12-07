@@ -1,21 +1,23 @@
 ---
-import { url, type Book } from "../lib/books";
+import { url, type Entry } from "../lib/log";
 import { slugify } from "../lib/slugify";
 
 interface Props {
-  book: Book;
+  entry: Entry;
 }
 
-const { book } = Astro.props;
-const suffix = { editor: ", ed.", translator: ", trans." };
+const { entry } = Astro.props;
+const { people } = entry;
 ---
 
-<span class="byline">
-  {book.authors.map((name, i) => (
-    <>
-      {i > 0 && (i === book.authors.length - 1 ? " and " : ", ")}
-      <a href={url(`authors/${slugify(name)}/`)}>{name}</a>
-    </>
-  ))}
-  {book.role && suffix[book.role]}
-</span>
+{people.length > 0 && (
+  <span class="byline">
+    {people.map((name, i) => (
+      <>
+        {i > 0 && (i === people.length - 1 ? " and " : ", ")}
+        <a href={url(`${entry.peopleBase}/${slugify(name)}/`)}>{name}</a>
+      </>
+    ))}
+    {entry.role}
+  </span>
+)}

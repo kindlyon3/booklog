@@ -1,0 +1,22 @@
+---
+import type { GetStaticPaths } from "astro";
+import Person from "../../components/Person.astro";
+import Base from "../../layouts/Base.astro";
+import { getPeople, type Person as PersonType } from "../../lib/log";
+import { getWatched, summary } from "../../lib/watched";
+
+export const getStaticPaths = (async () => {
+  const directors = getPeople(await getWatched());
+  return directors.map((person) => ({ params: { slug: person.slug }, props: { person } }));
+}) satisfies GetStaticPaths;
+
+const { person } = Astro.props as { person: PersonType };
+---
+
+<Base title={person.name} description={`Films and TV by ${person.name} in the booklog.`}>
+  <Person
+    person={person}
+    back={{ href: "directors/", label: "Directors" }}
+    summary={summary(person.entries)}
+  />
+</Base>

@@ -1,19 +1,19 @@
 ---
 import { Image } from "astro:assets";
-import type { Book } from "../lib/books";
+import type { Entry } from "../lib/log";
 
 interface Props {
-  book: Book;
+  entry: Entry;
 }
 
-const { book } = Astro.props;
+const { entry } = Astro.props;
 ---
 
-{book.cover ? (
-  <Image class="cover" src={book.cover} alt="" width={112} loading="lazy" />
+{entry.cover ? (
+  <Image class="cover" src={entry.cover} alt="" width={112} loading="lazy" />
 ) : (
   <div class="cover placeholder" aria-hidden="true">
-    {book.title}
+    {entry.title}
   </div>
 )}
 

@@ -39,11 +39,11 @@ The site follows the system setting. The header toggle stores an explicit choice
 ## Components
 
 - **Catalog card** (`.card`): `--card` fill, 1px `--rule` border, square corners. One per month.
-- **Now Reading:** dashed 1px `--accent` border, the only dashed accent on the page.
-- **Book row:** cover · title, byline, metadata (`1985 · 316 pp · fiction`) · stars. Rows separated by dashed `--rule` lines. Below 30rem the stars move under the text.
-- **Cover:** 3.5rem wide, 2:3, 1px `--rule` border. With no image, a placeholder shows the title in small mono caps.
-- **Stars:** five outline stars in `--muted`, filled with `--accent` and clipped to the rating, so half stars are exact. Exposed as "4.5 out of 5". Unrated books show no stars.
-- **Filters:** search, year, form, minimum rating. Hidden without JavaScript; the full list still shows. State is kept in the URL query.
+- **Now Reading / Now Watching:** dashed 1px `--accent` border, the only dashed accent on the page.
+- **Row:** cover · title with an italic muted aside (edition or season), byline, metadata (`1985 · 316 pp · fiction`, `2023 · 123 min · film`, `2025 · 10 episodes · series`) · stars. Rows separated by dashed `--rule` lines. Below 30rem the stars move under the text. Books, films, and seasons share it.
+- **Cover / poster:** 3.5rem wide, 2:3, 1px `--rule` border. With no image, a placeholder shows the title in small mono caps.
+- **Stars:** five outline stars in `--muted`, filled with `--accent` and clipped to the rating, so half stars are exact. Exposed as "4.5 out of 5". Unrated entries show no stars.
+- **Filters:** search, year, form (books) or type (films and TV), exact rating. Hidden without JavaScript; the full list still shows. State is kept in the URL query.
 - **Label** (`.label`): mono, uppercase, `--accent`.
 - **Meta** (`.meta`): mono, 0.75rem, `--muted`.
 

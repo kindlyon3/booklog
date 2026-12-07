@@ -1,4 +1,4 @@
-name: Book
+name: Issue
 
 on:
   issues:
@@ -17,7 +17,8 @@ jobs:
     if: >-
       github.event.issue.state == 'open' &&
       github.event.issue.user.login == github.repository_owner &&
-      startsWith(github.event.issue.body, '### Author')
+      (startsWith(github.event.issue.body, '### Author') ||
+       startsWith(github.event.issue.body, '### Type'))
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -37,7 +38,7 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data src/assets/covers
+          git add src/data src/assets
           git commit -F "$RUNNER_TEMP/message"
           git push
           gh workflow run deploy.yml

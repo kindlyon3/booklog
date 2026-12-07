@@ -1,10 +1,10 @@
-"""Apply a Book issue form to books.yaml."""
+"""Apply a Book or Watched issue form."""
 
 import os
 import re
-import sys
 
 import booklog
+from common import load_list, slugify
 
 
 def fields(body: str) -> dict[str, str]:
@@ -13,32 +13,55 @@ def fields(body: str) -> dict[str, str]:
     return {label: "" if value in ("_No response_", "None") else value for label, value in values.items()}
 
 
+def in_progress(form: dict[str, str]) -> bool:
+    """Whether the title is being read or watched, so Finished means finish it."""
+    path, active = (booklog.WATCHED, "watching") if "Type" in form else (booklog.BOOKS, "reading")
+    season = form.get("Season")
+    return any(
+        item.get("status") == active
+        and slugify(item["title"]) == slugify(form["Title"])
+        and (not season or str(item.get("season")) == season)
+        for item in load_list(path)
+    )
+
+
 def command(form: dict[str, str]) -> list[str]:
-    title, rating, month = form["Title"], form.get("Rating", ""), form.get("Month finished", "")
-    if form["Status"] == "Reading":
-        if rating or month:
-            sys.exit("Leave rating and month blank for a book being read")
-        argv = ["add", title, form["Author"], form["Form"], "--reading"]
-    elif any(
-        b.get("status") == "reading" and booklog.slugify(b["title"]) == booklog.slugify(title)
-        for b in booklog.load_books()
-    ):
+    title, status = form["Title"], form["Status"]
+    if status == "Finished" and in_progress(form):
         argv = ["finish", title]
+        if form.get("Season"):
+            argv.append(f"--season={form['Season']}")
+    elif "Type" in form:
+        argv = ["watch", title, form["Type"]]
+        options = {"--season": "Season", "--director": "Director", "--year": "Year", "--note": "Note"}
+        argv += [f"{flag}={form[label]}" for flag, label in options.items() if form.get(label)]
+        if status == "Watching":
+            argv.append("--watching")
     else:
         argv = ["add", title, form["Author"], form["Form"]]
-    if rating:
-        argv.append(rating)
-    if month:
-        argv += ["--month", month]
-    if form.get("Edition") and argv[0] == "add":
-        argv += ["--edition", form["Edition"]]
+        options = {"--edition": "Edition", "--note": "Note"}
+        argv += [f"{flag}={form[label]}" for flag, label in options.items() if form.get(label)]
+        if status == "Reading":
+            argv.append("--reading")
+    if form.get("Rating"):
+        argv.append(form["Rating"])
+    if form.get("Month finished"):
+        argv.append(f"--month={form['Month finished']}")
     return argv
+
+
+def message(argv: list[str], form: dict[str, str]) -> str:
+    name = argv[1] + (f", season {form['Season']}" if form.get("Season") else "")
+    if argv[0] == "finish":
+        return f"Finish {name}"
+    if "--reading" in argv or "--watching" in argv:
+        return f"Start {name}"
+    return f"Add {name}"
 
 
 if __name__ == "__main__":
     form = fields(os.environ["ISSUE_BODY"]) | {"Title": os.environ["ISSUE_TITLE"].strip()}
     argv = command(form)
     booklog.main(argv)
-    verb = {"finish": "Finish", "add": "Start" if "--reading" in argv else "Add"}[argv[0]]
     with open(os.environ["MESSAGE_FILE"], "w") as f:
-        f.write(f"{verb} {argv[1]}\n")
+        f.write(message(argv, form) + "\n")

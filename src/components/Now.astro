@@ -1,0 +1,59 @@
+---
+import type { Entry } from "../lib/log";
+import Byline from "./Byline.astro";
+import Cover from "./Cover.astro";
+
+interface Props {
+  label: string;
+  entries: Entry[];
+}
+
+const { label, entries } = Astro.props;
+---
+
+{entries.length > 0 && (
+  <section class="now" aria-labelledby="now">
+    <h2 id="now" class="label">
+      {label}
+    </h2>
+    {entries.map((entry) => (
+      <div class="entry">
+        <Cover entry={entry} />
+        <div>
+          <p class="title">
+            {entry.title}
+            {entry.aside && <span class="aside">{` ${entry.aside}`}</span>}
+          </p>
+          <Byline entry={entry} />
+        </div>
+      </div>
+    ))}
+  </section>
+)}
+
+<style>
+  .now {
+    border: 1px dashed var(--accent);
+    background: var(--card);
+    padding: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .entry {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    margin-top: var(--space-2);
+  }
+
+  .title {
+    font-size: 1.15rem;
+    font-style: italic;
+    margin: 0;
+  }
+
+  .aside {
+    font-style: normal;
+    color: var(--muted);
+  }
+</style>

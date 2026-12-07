@@ -1,14 +1,15 @@
 ---
 import "../styles/global.css";
 import ThemeToggle from "../components/ThemeToggle.astro";
-import { url } from "../lib/books";
+import { url } from "../lib/log";
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const { title, description = "A month-by-month log of books read." } = Astro.props;
+const { title, description = "A month-by-month log of books read, and films and TV watched." } =
+  Astro.props;
 const pageTitle = title ? `${title} · booklog` : "booklog";
 ---
 
@@ -40,8 +41,14 @@ const pageTitle = title ? `${title} · booklog` : "booklog";
         <a class="label" href={url()}>
           Books
         </a>
+        <a class="label" href={url("watched/")}>
+          Watched
+        </a>
         <a class="label" href={url("authors/")}>
           Authors
+        </a>
+        <a class="label" href={url("directors/")}>
+          Directors
         </a>
         <ThemeToggle />
       </nav>
@@ -50,7 +57,8 @@ const pageTitle = title ? `${title} · booklog` : "booklog";
       <slot />
     </main>
     <footer class="meta">
-      Book details and covers from <a href="https://openlibrary.org">Open Library</a>.
+      Book details and covers from <a href="https://openlibrary.org">Open Library</a>; film and TV
+      details from <a href="https://www.wikidata.org">Wikidata</a>.
     </footer>
   </body>
 </html>
@@ -81,12 +89,19 @@ const pageTitle = title ? `${title} · booklog` : "booklog";
 
   nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--space-3);
+    gap: var(--space-2) var(--space-3);
   }
 
   nav a {
     text-decoration: none;
+  }
+
+  @media (max-width: 30rem) {
+    nav {
+      column-gap: var(--space-2);
+    }
   }
 
   main {

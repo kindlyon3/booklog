@@ -1,0 +1,60 @@
+name: Watched
+description: Add a film or TV season, or finish one being watched. Use the film or show's title as the issue title.
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - film
+        - series
+    validations:
+      required: true
+  - type: input
+    id: season
+    attributes:
+      label: Season
+      description: Required for a series.
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - Finished
+        - Watching
+    validations:
+      required: true
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Rating
+      options:
+        - "5"
+        - "4.5"
+        - "4"
+        - "3.5"
+        - "3"
+        - "2.5"
+        - "2"
+        - "1.5"
+        - "1"
+        - "0.5"
+  - type: input
+    id: month
+    attributes:
+      label: Month finished
+      description: YYYY-MM. Leave blank for this month.
+  - type: input
+    id: director
+    attributes:
+      label: Director
+      description: Or a series' creator. Optional; helps find the right one, and replaces a missing name.
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      description: Release year. Optional; helps find the right one.
+  - type: input
+    id: note
+    attributes:
+      label: Note

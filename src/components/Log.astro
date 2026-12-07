@@ -1,0 +1,81 @@
+---
+import { groupBy, isFinished, monthName, type Entry } from "../lib/log";
+import Filters from "./Filters.astro";
+import Now from "./Now.astro";
+import Row from "./Row.astro";
+
+interface Props {
+  heading: string;
+  entries: Entry[];
+  now: string;
+  kind: { name: string; label: string; options: readonly string[] };
+  noun: string;
+  placeholder: string;
+  summary: (entries: Entry[]) => string;
+}
+
+const { heading, entries, now, kind, noun, placeholder, summary } = Astro.props;
+const finished = entries.filter(isFinished);
+const years = groupBy(finished, (entry) => entry.finished.slice(0, 4));
+const ratings = [...new Set(finished.map((entry) => entry.rating ?? 0))].sort((a, b) => b - a);
+---
+
+<h1 class="visually-hidden">{heading}</h1>
+<Now label={now} entries={entries.filter((entry) => entry.inProgress)} />
+
+{finished.length === 0 ? (
+  <p class="card meta">Nothing logged yet.</p>
+) : (
+  <Filters
+    years={years.map(([year]) => year)}
+    kind={kind}
+    ratings={ratings}
+    noun={noun}
+    placeholder={placeholder}
+  />
+)}
+
+{years.map(([year, yearEntries]) => (
+  <section class="year" data-group aria-labelledby={`year-${year}`}>
+    <h2 id={`year-${year}`}>
+      {year}
+      <span class="meta">{summary(yearEntries)}</span>
+    </h2>
+    {groupBy(yearEntries, (entry) => entry.finished).map(([month, monthEntries]) => (
+      <section class="card" data-group>
+        <h3 class="label">
+          [ {monthName(month)} {year} ]
+        </h3>
+        <ul>
+          {monthEntries.map((entry) => (
+            <Row entry={entry} />
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+))}
+
+<style>
+  .year {
+    margin-bottom: var(--space-5);
+  }
+
+  .year > h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3);
+    font-size: 2rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .card + .card {
+    margin-top: var(--space-3);
+  }
+
+  .card > h3 {
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--rule);
+  }
+</style>

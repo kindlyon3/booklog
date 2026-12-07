@@ -1,6 +1,6 @@
 # booklog
 
-A month-by-month log of books read, built with [Astro](https://astro.build) and published to GitHub Pages. Book details and covers come from [Open Library](https://openlibrary.org).
+A month-by-month log of books read, and films and TV watched, built with [Astro](https://astro.build) and published to GitHub Pages. Book details and covers come from [Open Library](https://openlibrary.org); film and TV details come from [Wikidata](https://www.wikidata.org).
 
 ## Setup
 
@@ -12,26 +12,39 @@ python3 -m venv .venv
 
 ## Adding books
 
-All books live in [`src/data/books.yaml`](src/data/books.yaml). The `booklog` command edits it and fetches page counts, publication years, and covers.
+Books live in [`src/data/books.yaml`](src/data/books.yaml). The `booklog` command edits it and fetches page counts, publication years, and covers.
 
 ```sh
 ./booklog add "Gilead" "Marilynne Robinson" fiction 4.5   # finished this month
 ./booklog add "Gilead" "Marilynne Robinson" fiction --reading
 ./booklog finish "Gilead" 4                               # reading → finished
-./booklog add "Hamlet" "William Shakespeare" fiction 4 --edition Folger --month 2025-04
+./booklog add "Hamlet" "William Shakespeare" fiction 4 --edition Folger --month 2025-04 --note "Read aloud."
 ```
 
-Forms: `fiction`, `nonfiction`, `poetry`, `religion`. Ratings run 0.5–5 in half steps and are optional.
+Forms: `fiction`, `nonfiction`, `poetry`, `religion`. Separate several authors with commas. Ratings run 0.5–5 in half steps and are optional.
 
-Editing the YAML by hand works too; run `./booklog enrich` afterwards to fetch details for new entries.
+## Adding films and TV
 
-### From a phone
+Films and TV seasons live in [`src/data/watched.yaml`](src/data/watched.yaml). A series is logged one season at a time.
 
-Open a new issue with the **Book** template, using the book's title as the issue title and commas between several authors. Choosing **Finished** for the title being read marks it finished; any other title is added. A workflow applies it, fetches details, commits, redeploys, and closes the issue with what it matched. If something is wrong it comments with the error; edit the issue to retry. Only issues opened by the repository owner are applied.
+```sh
+./booklog watch "Perfect Days" film 4.5                   # finished this month
+./booklog watch "Severance" series --season 2 --watching
+./booklog finish "Severance" 4.5                          # watching → finished
+./booklog watch "Heat" film 4 --year 1995 --month 2026-09 # year or --director helps with common titles
+```
+
+`finish` works for books and films alike; add `--season` if several seasons of a show are in progress.
+
+Editing either YAML file by hand works too; run `./booklog enrich` afterwards to fetch details for new entries.
+
+## From a phone
+
+Open a new issue with the **Book** or **Watched** template, using the title as the issue title. Choosing **Finished** for something being read or watched marks it finished; anything else is added. A workflow applies it, fetches details, commits, redeploys, and closes the issue with what it matched. If something is wrong it comments with the error; edit the issue to retry. Only issues opened by the repository owner are applied.
 
 Pull before editing locally, since these commits happen on GitHub.
 
-### Book fields
+## Fields
 
 ```yaml
 - title: "Contemporary Catholic Poetry: An Anthology" # quote titles containing ": "
@@ -48,13 +61,30 @@ Pull before editing locally, since these commits happen on GitHub.
   olid: OL2625412W # optional: pin the exact Open Library work
 ```
 
-### Fixing details
+```yaml
+- title: Severance
+  kind: series # film | series
+  season: 2 # required for a series
+  director: Dan Erickson # optional override: director, or creator of a series
+  status: watching # only while watching; omit once finished
+  finished: 2026-12
+  rating: 4.5
+  note: A short thought.
+  year: 2025 # optional override
+  runtime: 123 # optional override, minutes (films)
+  episodes: 10 # optional override (series)
+  wikidata: Q101096725 # optional: pin the film, or the show for a series
+```
 
-- **Wrong pages or year:** set `pages` or `published` on the entry.
+## Fixing details
+
+- **Wrong pages, year, runtime, or episodes:** set the field on the entry.
+- **Missing director or creator:** set `director`.
 - **Wrong book matched:** find the work on openlibrary.org, set `olid`, then run `./booklog enrich --only "Title"`.
-- **Wrong or missing cover:** replace or add `src/assets/covers/<slug>.jpg`, where the slug is the lowercased, hyphenated title (`the-wax-child.jpg`). It must be a real JPEG, not another format renamed to `.jpg`; convert with `magick in.webp out.jpg`. Downloaded covers are never overwritten; delete one to fetch it again.
+- **Wrong film or show matched:** find it on wikidata.org, set `wikidata` to its Q-number, then run `./booklog enrich --only "Title"`.
+- **Covers and posters:** add or replace `src/assets/covers/<slug>.jpg` for a book, or `src/assets/posters/<slug>.jpg` for a film or season. The slug is the lowercased, hyphenated title, with the season for TV (`the-wax-child.jpg`, `severance-season-2.jpg`). It must be a real JPEG, not another format renamed to `.jpg`; convert with `magick in.webp out.jpg`. Book covers are downloaded when available and never overwritten; delete one to fetch it again. Posters aren't available from an open source, so they're always added by hand.
 
-Fetched data lives in `src/data/meta.json`; don't edit it by hand.
+Fetched data lives in `src/data/meta.json` and `src/data/watched-meta.json`; don't edit them by hand.
 
 ## Development
 
