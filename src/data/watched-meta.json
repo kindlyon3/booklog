@@ -1,1 +1,11 @@
-{}
+{
+  "dune": {
+    "wikidata": "Q60834962",
+    "people": [
+      "Denis Villeneuve"
+    ],
+    "year": 2021,
+    "runtime": 155,
+    "matched": "Dune / Denis Villeneuve"
+  }
+}
