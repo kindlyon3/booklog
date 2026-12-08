@@ -1,5 +1,5 @@
 ---
-import { groupBy, isFinished, monthName, type Entry } from "../lib/log";
+import { groupBy, isFinished, monthName, plural, type Entry } from "../lib/log";
 import Filters from "./Filters.astro";
 import Now from "./Now.astro";
 import Row from "./Row.astro";
@@ -9,7 +9,7 @@ interface Props {
   entries: Entry[];
   now: string;
   kind: { name: string; label: string; options: readonly string[] };
-  noun: string;
+  noun: [one: string, many: string];
   placeholder: string;
   summary: (entries: Entry[]) => string;
 }
@@ -30,7 +30,7 @@ const ratings = [...new Set(finished.map((entry) => entry.rating ?? 0))].sort((a
     years={years.map(([year]) => year)}
     kind={kind}
     ratings={ratings}
-    noun={noun}
+    total={plural(finished.length, ...noun)}
     placeholder={placeholder}
   />
 )}

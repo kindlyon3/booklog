@@ -16,7 +16,7 @@ const summary = (entries: Entry[]) =>
     entries={books}
     now="Now reading"
     kind={{ name: "form", label: "Form", options: FORMS }}
-    noun="books"
+    noun={["book", "books"]}
     placeholder="Title or author"
     summary={summary}
   />

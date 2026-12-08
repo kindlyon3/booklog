@@ -3,14 +3,14 @@ interface Props {
   years: string[];
   kind: { name: string; label: string; options: readonly string[] };
   ratings: number[];
-  noun: string;
+  total: string;
   placeholder: string;
 }
 
-const { years, kind, ratings, noun, placeholder } = Astro.props;
+const { years, kind, ratings, total, placeholder } = Astro.props;
 ---
 
-<form class="filters" role="search" data-noun={noun} hidden>
+<form class="filters" role="search" data-total={total} hidden>
   <label class="search">
     <span class="label">Search</span>
     <input type="search" name="q" placeholder={placeholder} autocomplete="off" />
@@ -72,7 +72,7 @@ const { years, kind, ratings, noun, placeholder } = Astro.props;
       for (const group of groups) {
         group.hidden = !group.querySelector(".entry[data-search]:not([hidden])");
       }
-      if (count) count.textContent = `${shown} of ${entries.length} ${form.dataset.noun}`;
+      if (count) count.textContent = `${shown} of ${form.dataset.total}`;
       history.replaceState(null, "", params.size ? `?${params}` : location.pathname);
     }
 

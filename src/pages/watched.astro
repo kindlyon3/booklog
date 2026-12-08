@@ -13,7 +13,7 @@ const watched = await getWatched();
     entries={watched}
     now="Now watching"
     kind={{ name: "type", label: "Type", options: KINDS }}
-    noun="entries"
+    noun={["entry", "entries"]}
     placeholder="Title or director"
     summary={summary}
   />
