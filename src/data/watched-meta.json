@@ -16,5 +16,14 @@
     "year": 2024,
     "runtime": 165,
     "matched": "Dune: Part Two / Denis Villeneuve"
+  },
+  "satantango": {
+    "wikidata": "Q53481",
+    "people": [
+      "Béla Tarr"
+    ],
+    "year": 1994,
+    "runtime": 450,
+    "matched": "Sátántangó / Béla Tarr"
   }
 }
