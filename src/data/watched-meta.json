@@ -7,5 +7,14 @@
     "year": 2021,
     "runtime": 155,
     "matched": "Dune / Denis Villeneuve"
+  },
+  "dune-part-two": {
+    "wikidata": "Q109228991",
+    "people": [
+      "Denis Villeneuve"
+    ],
+    "year": 2024,
+    "runtime": 165,
+    "matched": "Dune: Part Two / Denis Villeneuve"
   }
 }
