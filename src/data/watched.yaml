@@ -1,3 +1,10 @@
+- title: Parasite
+  kind: film
+  director: Bong Joon Ho
+  year: 2019
+  finished: 2026-12
+  rating: 5
+
 - title: Blade Runner 2099
   kind: series
   season: 1
