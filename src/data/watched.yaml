@@ -1,3 +1,10 @@
+- title: Blade Runner
+  kind: film
+  director: Ridley Scott
+  year: 1982
+  finished: 2026-12
+  rating: 4.5
+
 - title: Parasite
   kind: film
   director: Bong Joon Ho
