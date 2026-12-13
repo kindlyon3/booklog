@@ -57,5 +57,14 @@
     "year": 1994,
     "runtime": 450,
     "matched": "Sátántangó / Béla Tarr"
+  },
+  "the-phantom-thread": {
+    "wikidata": "Q28840386",
+    "people": [
+      "Paul Thomas Anderson"
+    ],
+    "year": 2017,
+    "runtime": 130,
+    "matched": "Phantom Thread / Paul Thomas Anderson"
   }
 }
