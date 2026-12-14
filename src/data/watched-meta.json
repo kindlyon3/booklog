@@ -49,6 +49,15 @@
     "runtime": 132,
     "matched": "Parasite / Bong Joon-ho"
   },
+  "phantom-thread": {
+    "wikidata": "Q28840386",
+    "people": [
+      "Paul Thomas Anderson"
+    ],
+    "year": 2017,
+    "runtime": 130,
+    "matched": "Phantom Thread / Paul Thomas Anderson"
+  },
   "satantango": {
     "wikidata": "Q53481",
     "people": [
@@ -57,14 +66,5 @@
     "year": 1994,
     "runtime": 450,
     "matched": "Sátántangó / Béla Tarr"
-  },
-  "the-phantom-thread": {
-    "wikidata": "Q28840386",
-    "people": [
-      "Paul Thomas Anderson"
-    ],
-    "year": 2017,
-    "runtime": 130,
-    "matched": "Phantom Thread / Paul Thomas Anderson"
   }
 }
