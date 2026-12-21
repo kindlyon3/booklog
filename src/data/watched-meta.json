@@ -84,5 +84,14 @@
     "year": 2019,
     "runtime": 109,
     "matched": "The Lighthouse / Robert Eggers"
+  },
+  "the-witch": {
+    "wikidata": "Q19057481",
+    "people": [
+      "Robert Eggers"
+    ],
+    "year": 2015,
+    "runtime": 93,
+    "matched": "The Witch / Robert Eggers"
   }
 }
