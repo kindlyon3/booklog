@@ -93,5 +93,14 @@
     "year": 2015,
     "runtime": 93,
     "matched": "The Witch / Robert Eggers"
+  },
+  "triangle-of-sadness": {
+    "wikidata": "Q97304180",
+    "people": [
+      "Ruben Östlund"
+    ],
+    "year": 2022,
+    "runtime": 149,
+    "matched": "Triangle of Sadness / Ruben Östlund"
   }
 }
