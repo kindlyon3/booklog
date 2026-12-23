@@ -1,3 +1,10 @@
+- title: Chinatown
+  kind: film
+  director: Roman Polanski
+  year: 1974
+  finished: 2026-12
+  rating: 4
+
 - title: Triangle of Sadness
   kind: film
   year: 2022
