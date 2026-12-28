@@ -5,6 +5,12 @@
   episodes: 7
   status: watching
 
+- title: Oldboy
+  kind: film
+  year: 2003
+  finished: 2026-12
+  rating: 3
+
 - title: The Host
   kind: film
   director: Bong Joon Ho
