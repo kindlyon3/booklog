@@ -5,6 +5,14 @@
   episodes: 7
   status: watching
 
+- title: Des
+  kind: series
+  season: 1
+  director: Lewis Arnold
+  year: 2020
+  finished: 2026-12
+  rating: 4
+
 - title: Oldboy
   kind: film
   year: 2003
