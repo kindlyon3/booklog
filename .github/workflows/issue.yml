@@ -20,11 +20,16 @@ jobs:
       (startsWith(github.event.issue.body, '### Author') ||
        startsWith(github.event.issue.body, '### Type'))
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash # adds pipefail, so a failing script fails its step
     env:
       GH_TOKEN: ${{ github.token }}
       NUMBER: ${{ github.event.issue.number }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main # a re-run would otherwise start from the old commit
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"

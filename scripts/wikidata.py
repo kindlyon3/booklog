@@ -50,8 +50,7 @@ def candidates(title: str, cls: str) -> list[str]:
     params = {"action": "wbsearchentities", "search": title, "language": "en", "type": "item"}
     hits = get_json(API_URL, {**params, "limit": "20", "format": "json"})["search"]
     params = {"action": "query", "list": "search", "srsearch": f"{title} haswbstatement:P31={cls}"}
-    found = get_json(API_URL, {**params, "srlimit": "50", "format": "json"})
-    pages = found.get("query", {}).get("search", [])  # full-text search is sometimes busy
+    pages = get_json(API_URL, {**params, "srlimit": "50", "format": "json"})["query"]["search"]
     return list(dict.fromkeys([hit["id"] for hit in hits] + [page["title"] for page in pages]))
 
 

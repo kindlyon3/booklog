@@ -64,10 +64,14 @@ def same_person(wanted: str, candidate: str) -> bool:
 
 
 def get_json(url: str, params: dict[str, str]) -> Any:
-    time.sleep(1)
-    resp = session.get(url, params=params, timeout=30)
-    resp.raise_for_status()
-    return resp.json()
+    for attempt in range(4):
+        time.sleep(1 + 5 * attempt)
+        resp = session.get(url, params=params, timeout=30)
+        resp.raise_for_status()
+        data = resp.json()
+        if not (isinstance(data, dict) and "error" in data):  # MediaWiki reports errors with status 200
+            return data
+    raise RuntimeError(f"{url}: {data['error'].get('info', data['error'])}")
 
 
 def load_list(path: Path) -> CommentedSeq:
